@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PicklePod skin maker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{--bg:#ff85be;--ink:#17110f;--panel:#fff;--line:#17110f;--soft:#ffe3f0;--go:#3f8f2a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 16px 60px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:400px minmax(0,1fr)}#stage{position:sticky;top:28px;align-self:start}}
+h1{font-size:36px;line-height:1.05;margin:0;grid-column:1/-1}
+h2{font-size:20px;margin:0 0 12px}
+section{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:600;margin-top:12px}
+input[type=text],input[type=password],input[type=number]{width:100%;font-family:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:4px}
+input[type=color]{width:100%;height:46px;border:2px solid var(--line);border-radius:12px;padding:3px;background:#fff;margin-top:4px}
+button,.pick{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:46px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;margin:0}
+button.go{background:var(--go);color:#fff;width:100%;justify-content:center;font-size:18px;min-height:54px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #0a5fd8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+p{margin:8px 0}.note{font-size:14px}.out{display:block;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:12px;margin:8px 0;font:15px/1.4 ui-monospace,Menlo,monospace;user-select:all}
+#status{font-weight:600;min-height:1.5em;margin:10px 0 0}
+#pic{position:absolute;opacity:0;width:1px;height:1px}
+#phone{position:relative;width:100%;max-width:372px;aspect-ratio:466/678;margin:auto;border-radius:11%/7.6%;overflow:hidden;border:3px solid var(--line);container-type:inline-size;background-size:cover;background-position:center}
+#phone *{position:absolute}
+#p-frame{left:2.58%;right:2.58%;top:1.77%;height:55.5%;border-radius:7.7cqw 7.7cqw 3.9cqw 3.9cqw}
+#lcd{inset:1.5cqw;border-radius:6.2cqw 6.2cqw 2.4cqw 2.4cqw;background:#fff;overflow:hidden}
+#bar{inset:0 0 auto;height:12.4cqw;background:linear-gradient(#fdfdfe,#e6e9ed,#cdd2d9,#bcc2cb)}
+#bar b{left:3.9cqw;top:3.4cqw;font-size:3.9cqw;line-height:1.4;color:#000}
+#menu{left:0;top:12.4cqw;width:50%;bottom:0}
+#menu b{left:0;right:0;padding-left:2.6cqw;height:8.1cqw;line-height:8.1cqw;font-size:4.1cqw;color:#000}
+#menu b:first-child{background:linear-gradient(#5fb4f3,#1b62c9);color:#fff}
+#art{left:50%;right:0;top:12.4cqw;bottom:0;background:#ff85be}#art svg{inset:12%;width:76%;height:76%}
+#cam{left:85.77%;top:4.33%;width:7.94%;aspect-ratio:1;border-radius:50%;background:#000}
+#p-wheel{left:24.7%;top:59.4%;width:50.6%;aspect-ratio:1;border-radius:50%;border:1px solid #0003}
+#p-wheel span{font-weight:700;font-size:3.2cqw;line-height:1;transform:translate(-50%,-50%)}
+#p-hub{left:32%;top:32%;width:36%;aspect-ratio:1;border-radius:50%;border:1px solid #0004}
+#who,#num{bottom:5%;font-size:2.4cqw;line-height:1.25;font-weight:500;max-width:21%;white-space:nowrap}#who{left:6.5%}#num{right:6.5%}#who b{position:static}
+</style></head><body><main>
+<h1>PicklePod skin maker</h1>
+<div id="stage"><div id="phone" role="img" aria-label="Preview of the skin on a closed iPhone Duo">
+<div id="p-frame"><div id="lcd"><div id="bar"><b>PicklePod</b></div><div id="menu"><b>Music</b><b style="top:8.1cqw">Cover Flow</b><b style="top:16.2cqw">Now Playing</b><b style="top:24.3cqw">Shuffle Songs</b><b style="top:32.4cqw">Settings</b></div>
+<div id="art"><svg viewBox="0 0 100 100"><path d="M0 50h14l4-7 4 7h4l4-18 6 34 4-16h20l4-18 6 34 4-16h4l4-7 4 7h10" fill="none" stroke="#17110f" stroke-width="2.4"/><rect x="38" y="16" width="24" height="68" rx="12" fill="#4fa83a" stroke="#17110f" stroke-width="3"/></svg></div></div></div>
+<div id="p-wheel"><span style="left:50%;top:10%">MENU</span><span style="left:50%;top:90%">&#9654;&#10074;&#10074;</span><span style="left:10%;top:50%">&#9664;&#9664;</span><span style="left:90%;top:50%">&#9654;&#9654;</span><div id="p-hub"></div></div>
+<div id="who"></div><div id="num"></div><div id="cam"></div></div></div>
+<div>
+<section><h2>The look</h2>
+<div class="row" id="presets"></div>
+<div class="grid" id="colors"></div>
+<label for="pic">Picture for the case (optional)</label>
+<div class="row" style="margin-top:4px"><label class="pick" for="pic" tabindex="0" id="pickLabel">Choose a picture</label><input type="file" id="pic" accept="image/*" tabindex="-1"><button id="noPic" type="button" hidden>Remove picture</button></div>
+<label for="name">Skin name</label><input type="text" id="name" maxlength="40" value="Dill">
+</section>
+<section><h2>Who it's for</h2>
+<label for="owner">Engraved as "Made for"</label><input type="text" id="owner" maxlength="30" placeholder="Leave empty for no name">
+<div class="two"><div><label for="number">Number</label><input type="number" id="number" min="1" inputmode="numeric" placeholder="None"></div><div><label for="total">Out of</label><input type="number" id="total" min="1" inputmode="numeric" placeholder="None"></div></div>
+</section>
+<section><h2>Your key</h2>
+<form id="keyForm" autocomplete="on"><input type="text" name="username" autocomplete="username" value="PicklePod skin maker" hidden>
+<label for="key">Skin key</label><input type="password" id="key" name="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+</form>
+<p class="note" id="keyNote">The key proves a skin came from you. It stays on this page and is never sent anywhere.</p>
+<details id="first"><summary>First time? Make your key</summary>
+<p>Do this once. If you make another key later, PicklePod won't accept skins made with it.</p>
+<button id="make" type="button">Make my key</button>
+<div id="made" hidden><p><b>Secret key.</b> Save this in your Passwords app now. Don't send it to anyone.</p><code class="out" id="secret"></code>
+<p><b>Public code.</b> This one is safe to share. The app needs it to recognize your skins.</p><code class="out" id="public"></code><button id="copy" type="button">Copy public code</button></div>
+</details></section>
+<button class="go" id="save" type="button">Make the skin file</button><p id="status" role="status"></p>
+</div></main>
+<script>{
+// The public half of the key built into PicklePod. Filled in once the key exists.
+const APP_KEY = "";
+const $ = id => document.getElementById(id);
+const parts = [["caseTop","Case, top"],["caseBottom","Case, bottom"],["wheel","Wheel"],["labels","Wheel labels"],["hub","Center button"],["frame","Screen frame"],["ink","Engraving"]];
+const presets = {
+  Dill:        ["#8cc152","#4c8a2b","#ffd3e8","#a3005c","#f0148c","#17240f","#16300a"],
+  Bubblegum:   ["#ff9ccb","#f0639f","#ffffff","#d6337c","#ffc9e2","#3a0f24","#5a0f33"],
+  Midnight:    ["#23262e","#0c0d11","#17191f","#c9ced8","#2b2f39","#000000","#aab0bd"],
+  "Gold bar":  ["#f3d98b","#b8892f","#fff6dc","#8a6418","#d9b04f","#2a1e08","#4a3408"],
+  Tangerine:   ["#ffa63d","#ef6a1a","#fff4e6","#c14d08","#ffcf94","#2b1204","#4c1d02"],
+};
+let picture = null;
+$("presets").innerHTML = Object.keys(presets).map(n => `<button type="button">${n}</button>`).join("");
+$("colors").innerHTML = parts.map(([id, text]) => `<div><label for="${id}">${text}</label><input type="color" id="${id}"></div>`).join("");
+const use = name => { parts.forEach(([id], i) => $(id).value = presets[name][i]); draw(); };
+$("presets").addEventListener("click", e => { const n = e.target.textContent; if (!presets[n]) return; if (!$("name").value || presets[$("name").value]) $("name").value = n; use(n); });
+const edition = () => { const n = +$("number").value, t = +$("total").value; return n ? (t ? `${n} of ${t}` : `No. ${n}`) : ""; };
+function draw() {
+  const c = id => $(id).value, phone = $("phone").style;
+  phone.backgroundImage = picture ? `url(${picture})` : `linear-gradient(${c("caseTop")},${c("caseBottom")})`;
+  $("p-frame").style.background = c("frame"); $("p-wheel").style.background = c("wheel"); $("p-wheel").style.color = c("labels"); $("p-hub").style.background = c("hub");
+  $("who").style.color = $("num").style.color = c("ink");
+  $("who").textContent = ""; const owner = $("owner").value.trim();
+  if (owner) { const b = document.createElement("b"); b.textContent = owner; $("who").append("Made for", document.createElement("br"), b); }
+  $("num").textContent = edition(); $("noPic").hidden = !picture;
+}
+document.querySelectorAll("#colors input,#owner,#number,#total").forEach(e => e.addEventListener("input", draw));
+$("pickLabel").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("pic").click(); } });
+$("pic").addEventListener("change", async e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  try {
+    // Trimmed to the shape of a closed Duo. Other iPhones are narrower and lose a little off the sides.
+    const image = await createImageBitmap(file), canvas = document.createElement("canvas"); canvas.width = 1398; canvas.height = 2034;
+    const scale = Math.max(1398 / image.width, 2034 / image.height), w = image.width * scale, h = image.height * scale, g = canvas.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 1398, 2034); g.drawImage(image, (1398 - w) / 2, (2034 - h) / 2, w, h);
+    picture = canvas.toDataURL("image/jpeg", .85); say(""); draw();
+  } catch { say("That picture couldn't be opened. Try a JPEG or PNG."); }
+});
+$("noPic").addEventListener("click", () => { picture = null; draw(); });
+
+const say = text => $("status").textContent = text;
+const b64 = bytes => { let s = ""; for (const x of new Uint8Array(bytes)) s += String.fromCharCode(x); return btoa(s); };
+const hex = bytes => [...bytes].map(x => x.toString(16).padStart(2, "0")).join("");
+// The key as typed is 32 random bytes in hex, grouped with dashes.
+async function unlock(text) {
+  const clean = text.replace(/[^0-9a-f]/gi, ""); if (clean.length !== 64) throw Error("That key isn't complete. Check it in your Passwords app.");
+  const seed = clean.match(/../g).map(x => parseInt(x, 16)), prefix = [48,46,2,1,0,48,5,6,3,43,101,112,4,34,4,32];
+  let key; try { key = await crypto.subtle.importKey("pkcs8", new Uint8Array([...prefix, ...seed]), "Ed25519", true, ["sign"]); }
+  catch { throw Error("This browser can't sign skins. Update it, or try Safari or Chrome."); }
+  const x = (await crypto.subtle.exportKey("jwk", key)).x.replace(/-/g, "+").replace(/_/g, "/");
+  return { key, open: x + "=".repeat(-x.length & 3) };
+}
+$("make").addEventListener("click", async () => {
+  if (!$("made").hidden) return;
+  try {
+    const text = hex(crypto.getRandomValues(new Uint8Array(32))).match(/.{8}/g).join("-"), { open } = await unlock(text);
+    $("secret").textContent = text; $("public").textContent = open; $("key").value = text; $("made").hidden = false; $("make").disabled = true;
+  } catch (e) { say(e.message); }
+});
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("public").textContent); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select it above to copy"; } });
+$("keyForm").addEventListener("submit", e => { e.preventDefault(); $("save").click(); });
+$("save").addEventListener("click", async () => {
+  const name = $("name").value.trim(), owner = $("owner").value.trim(), number = +$("number").value || undefined, total = +$("total").value || undefined;
+  if (!name) return say("Give the skin a name first.");
+  if (number && (number < 1 || number % 1 || (total && (total < number || total % 1)))) return say("The number has to be a whole number, no higher than the total.");
+  if (total && !number) return say("Add which number this one is, or clear the total.");
+  if (!$("key").value) return say("Enter your skin key first.");
+  $("save").disabled = true;
+  try {
+    const { key, open } = await unlock($("key").value);
+    if (APP_KEY && open !== APP_KEY) throw Error("That isn't the key PicklePod knows, so the app would turn this skin away.");
+    const design = { id: hex(crypto.getRandomValues(new Uint8Array(16))), name };
+    if (owner) design.owner = owner; if (number) design.number = number; if (number && total) design.total = total;
+    for (const [id] of parts) design[id] = $(id).value;
+    if (picture) design.picture = picture.split(",")[1];
+    const bytes = new TextEncoder().encode(JSON.stringify(design)), signature = await crypto.subtle.sign("Ed25519", key, bytes);
+    const text = JSON.stringify({ pickleskin: 1, design: b64(bytes), signature: b64(signature) });
+    const file = [name, owner && "for " + owner, number].filter(Boolean).join(" ").replace(/[^\p{L}\p{N} ]/gu, "").trim() || "Skin";
+    const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([text], { type: "application/octet-stream" }));
+    link.download = file + ".pickleskin"; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    say(`${file}.pickleskin is in your downloads. Send it as a file, not a screenshot.`);
+    if (number && total && number < total) { $("number").value = number + 1; draw(); }
+  } catch (e) { say(e.message); }
+  $("save").disabled = false;
+});
+use("Dill");
+}</script></body></html>
